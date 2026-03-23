@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOLAREX Capital — By Harsh Totala</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F4EE;
+    --cream2: #F0EAE0;
+    --cream3: #E6DDD0;
+    --navy: #0D1B35;
+    --navy2: #162444;
+    --gold: #C4922A;
+    --gold-light: #E0B05A;
+    --gold-pale: #F7EDD8;
+    --text: #1A1A2E;
+    --text-soft: #6A6070;
+    --white: #FFFFFF;
+    --red-accent: #8B1A1A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(248,244,238,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(196,146,42,0.2);
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 1rem; }
+  .logo-rex {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 4px;
+    color: var(--navy); line-height: 1;
+  }
+  .logo-rex span { color: var(--gold); }
+  .logo-tagline { font-size: 0.55rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-soft); margin-top: 0.1rem; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 400; opacity: 0.6; transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--navy); color: var(--cream);
+    border: none; padding: 0.7rem 1.8rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .nav-cta::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-cta:hover { background: var(--navy2); }
+  .nav-cta:hover::after { transform: scaleX(1); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 9rem 5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  /* Geometric background */
+  .hero-geo {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 48%;
+    background: var(--navy);
+    clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-geo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(196,146,42,0.04) 40px,
+      rgba(196,146,42,0.04) 41px
+    );
+  }
+  .geo-gold-line {
+    position: absolute; right: 48%; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    z-index: 1;
+  }
+
+  .hero-left { position: relative; z-index: 2; padding-right: 3rem; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 35px; height: 1px; background: var(--gold); }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.95; letter-spacing: 3px;
+    color: var(--navy);
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-title .outline {
+    -webkit-text-stroke: 2px var(--navy);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 2rem; font-size: 1rem; line-height: 1.9;
+    color: var(--text-soft); max-width: 440px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-btns {
+    margin-top: 2.8rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.28s ease both;
+  }
+  .btn-primary {
+    background: var(--navy); color: var(--cream);
+    border: none; padding: 1rem 2.5rem;
+    font-family: 'Outfit', sans-serif; font-size: 0.78rem;
+    font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary:hover { background: var(--navy2); transform: translateY(-2px); }
+  .btn-gold {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 1rem 2.5rem;
+    font-family: 'Outfit', sans-serif; font-size: 0.78rem;
+    font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s, transform 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1.5px solid rgba(13,27,53,0.3);
+    padding: 1rem 2.5rem;
+    font-family: 'Outfit', sans-serif; font-size: 0.78rem;
+    font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* HERO RIGHT */
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1.2rem;
+    padding-left: 4rem;
+  }
+  .stat-block {
+    width: 100%; padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(248,244,238,0.06);
+    backdrop-filter: blur(4px);
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--gold-light); letter-spacing: 2px; line-height: 1;
+  }
+  .stat-desc { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(248,244,238,0.5); margin-top: 0.3rem; }
+
+  .crown-badge {
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--gold); color: var(--navy);
+    padding: 0.6rem 1.2rem; width: 100%;
+  }
+  .crown-badge span { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* STRIP */
+  .strip { background: var(--gold); padding: 0.8rem 0; overflow: hidden; white-space: nowrap; }
+  .strip-inner { display: inline-flex; gap: 3rem; animation: marquee 20s linear infinite; }
+  .strip-item { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 3px; color: var(--navy); display: flex; align-items: center; gap: 1.5rem; }
+  .strip-item::after { content: '✦'; font-size: 0.6rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 7rem 5rem; }
+  .section-tag { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 500; }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 3px; line-height: 1; color: var(--navy);
+  }
+
+  /* ABOUT */
+  .about { background: var(--navy); position: relative; overflow: hidden; }
+  .about::before {
+    content: 'KING'; position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18rem; color: rgba(196,146,42,0.04);
+    right: -2rem; top: 50%; transform: translateY(-50%);
+    letter-spacing: 10px; pointer-events: none;
+  }
+  .about .section-tag { color: var(--gold-light); }
+  .about h2 { color: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; margin-top: 4rem; align-items: start; }
+  .about-left p { color: rgba(248,244,238,0.55); line-height: 1.9; margin-top: 1.2rem; max-width: 400px; }
+  .founder-card {
+    margin-top: 2.5rem; padding: 1.8rem;
+    border: 1px solid rgba(196,146,42,0.3);
+    display: flex; align-items: center; gap: 1.2rem;
+    background: rgba(196,146,42,0.05);
+  }
+  .founder-avatar {
+    width: 56px; height: 56px; background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+    color: var(--navy); letter-spacing: 2px; flex-shrink: 0;
+  }
+  .founder-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--cream); letter-spacing: 2px; }
+  .founder-role { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-top: 0.2rem; }
+
+  .about-right { display: flex; flex-direction: column; gap: 1rem; }
+  .metric {
+    padding: 1.5rem 1.8rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(196,146,42,0.12);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .metric:hover { border-color: rgba(196,146,42,0.4); background: rgba(196,146,42,0.06); }
+  .metric-label { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(248,244,238,0.45); }
+  .metric-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold-light); letter-spacing: 2px; }
+  .metric-val.green { color: #4CAF82; }
+
+  /* SERVICES */
+  .services { background: var(--cream2); }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 4rem; background: var(--cream3); }
+  .service-card {
+    background: var(--cream2); padding: 2.8rem 2rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    border-bottom: 3px solid transparent;
+  }
+  .service-card:hover { background: var(--white); border-bottom-color: var(--gold); }
+  .service-card.king { background: var(--navy); border-bottom-color: var(--gold); }
+  .service-card.king h3, .service-card.king p { color: var(--cream); }
+  .service-card.king p { color: rgba(248,244,238,0.5); }
+  .service-card.king .svc-num { color: rgba(255,255,255,0.04); }
+  .service-card.king .svc-badge { background: var(--gold); color: var(--navy); }
+  .svc-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(13,27,53,0.06); line-height: 1; letter-spacing: 2px; }
+  .svc-badge { display: inline-block; font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase; background: var(--gold-pale); color: var(--gold); padding: 0.2rem 0.6rem; margin: 0.8rem 0; }
+  .service-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--navy); letter-spacing: 2px; margin-bottom: 0.8rem; }
+  .service-card p { font-size: 0.82rem; color: var(--text-soft); line-height: 1.8; }
+
+  /* RESEARCH */
+  .research { background: var(--cream); }
+  .research-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .research-head p { max-width: 420px; color: var(--text-soft); line-height: 1.8; margin-top: 0.8rem; font-size: 0.92rem; }
+  .reports-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .report-card {
+    background: var(--white); padding: 2rem;
+    border: 1px solid rgba(196,146,42,0.12);
+    position: relative; overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .report-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gold); transition: height 0.4s; }
+  .report-card:hover { box-shadow: 0 12px 40px rgba(13,27,53,0.1); transform: translateY(-3px); }
+  .report-card:hover::before { height: 100%; }
+  .report-type { font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.8rem; }
+  .report-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--navy); font-weight: 700; margin-bottom: 0.6rem; line-height: 1.35; }
+  .report-card p { font-size: 0.82rem; color: var(--text-soft); line-height: 1.75; }
+  .report-meta { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--cream2); display: flex; justify-content: space-between; align-items: center; }
+  .report-date { font-size: 0.7rem; color: var(--text-soft); }
+  .badge-free { font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.2rem 0.6rem; background: rgba(76,175,130,0.1); color: #2E7D56; }
+  .badge-premium { font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.2rem 0.6rem; background: var(--gold-pale); color: var(--gold); }
+  .report-cta { display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap; align-items: center; }
+  .report-note { font-size: 0.8rem; color: var(--text-soft); }
+  .report-note strong { color: var(--navy); }
+
+  /* HOW */
+  .how { background: var(--navy); }
+  .how .section-tag { color: var(--gold-light); }
+  .how h2 { color: var(--cream); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 5rem; position: relative; }
+  .steps::before { content: ''; position: absolute; top: 2rem; left: 12%; right: 12%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .step { text-align: center; padding: 0 1.5rem; }
+  .step-num {
+    width: 4rem; height: 4rem; background: var(--navy); border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--gold);
+    margin: 0 auto 2rem; position: relative; z-index: 1; letter-spacing: 1px;
+  }
+  .step h3 { font-size: 0.9rem; font-weight: 600; color: var(--cream); margin-bottom: 0.7rem; letter-spacing: 0.5px; }
+  .step p { font-size: 0.8rem; color: rgba(248,244,238,0.45); line-height: 1.8; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--cream2); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .testimonial {
+    background: var(--white); padding: 2.5rem;
+    border: 1px solid rgba(196,146,42,0.1); position: relative;
+    transition: box-shadow 0.3s;
+  }
+  .testimonial:hover { box-shadow: 0 8px 30px rgba(13,27,53,0.08); }
+  .t-quote { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: var(--gold-pale); line-height: 0.8; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  .testimonial p { font-size: 0.88rem; color: var(--text-soft); line-height: 1.9; }
+  .testimonial-author { margin-top: 1.8rem; display: flex; align-items: center; gap: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--cream2); }
+  .author-avatar { width: 40px; height: 40px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; color: var(--gold); letter-spacing: 1px; flex-shrink: 0; }
+  .author-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .author-role { font-size: 0.7rem; color: var(--text-soft); margin-top: 0.1rem; }
+
+  /* CTA */
+  .cta-section { background: var(--gold); text-align: center; padding: 7rem 5rem; position: relative; overflow: hidden; }
+  .cta-section::before { content: 'TOLAREX'; position: absolute; font-family: 'Bebas Neue', sans-serif; font-size: 14rem; color: rgba(13,27,53,0.06); top: 50%; left: 50%; transform: translate(-50%, -50%); letter-spacing: 10px; pointer-events: none; white-space: nowrap; }
+  .cta-section .section-tag { color: var(--navy); opacity: 0.6; }
+  .cta-section h2 { color: var(--navy); max-width: 600px; margin: 0.8rem auto 0; }
+  .cta-section p { color: rgba(13,27,53,0.6); margin: 1.5rem auto 2.5rem; max-width: 420px; line-height: 1.9; }
+  .cta-section .btn-primary { background: var(--navy); color: var(--cream); }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; margin-top: 4rem; align-items: start; }
+  .contact-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--navy); letter-spacing: 2px; margin-bottom: 1rem; }
+  .contact-info p { color: var(--text-soft); line-height: 1.9; margin-bottom: 2rem; font-size: 0.92rem; }
+  .contact-detail { display: flex; flex-direction: column; gap: 0.9rem; }
+  .detail-item { display: flex; gap: 0.9rem; align-items: center; }
+  .detail-icon { font-size: 1rem; }
+  .detail-text { font-size: 0.88rem; color: var(--text-soft); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.62rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-soft); font-weight: 500; }
+  .form-group input, .form-group textarea, .form-group select { background: var(--white); border: 1.5px solid rgba(13,27,53,0.1); color: var(--text); padding: 0.9rem 1rem; font-family: 'Outfit', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s; -webkit-appearance: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--white); }
+  .submit-btn { background: var(--navy); color: var(--cream); border: none; padding: 1rem 2.8rem; font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; align-self: flex-start; }
+  .submit-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 2.5rem 5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 4px; color: var(--cream); }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+  .footer-disclaimer { font-size: 0.65rem; max-width: 360px; line-height: 1.7; color: rgba(255,255,255,0.2); text-align: right; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1000px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+    .hero-geo { display: none; }
+    .hero-right { display: none; }
+    .geo-gold-line { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .reports-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .steps::before { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-disclaimer { text-align: center; }
+    .research-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div>
+      <div class="logo-rex">TOLA<span>REX</span></div>
+      <div class="logo-tagline">Capital · by Harsh</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Invest Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-geo"></div>
+  <div class="geo-gold-line"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Stock Market Advisory · Mangaluru</div>
+    <div class="hero-title">
+      RULE<br>
+      YOUR<br>
+      <span class="gold">WEALTH.</span>
+    </div>
+    <p class="hero-sub">TOLAREX Capital is <strong>Harsh</strong>'s investment advisory — built on deep research, iron discipline, and a relentless drive to grow your money like kings do.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start Investing</button>
+      <a href="#research" class="btn-outline">View Research</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-block">
+      <div class="stat-val">18.4%</div>
+      <div class="stat-desc">Avg. Annual Return</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-val">₹5.2 CR</div>
+      <div class="stat-desc">Assets Under Advisory</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-val">120+</div>
+      <div class="stat-desc">Clients Trust Us</div>
+    </div>
+    <div class="crown-badge">
+      <span>✦ Commission on Profits Only</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">TOLAREX CAPITAL</span>
+    <span class="strip-item">EQUITY MANAGEMENT</span>
+    <span class="strip-item">RESEARCH REPORTS</span>
+    <span class="strip-item">SHORT-TERM TRADING</span>
+    <span class="strip-item">SECTOR ANALYSIS</span>
+    <span class="strip-item">PROFITS FIRST</span>
+    <span class="strip-item">BY HARSH</span>
+    <span class="strip-item">TOLAREX CAPITAL</span>
+    <span class="strip-item">EQUITY MANAGEMENT</span>
+    <span class="strip-item">RESEARCH REPORTS</span>
+    <span class="strip-item">SHORT-TERM TRADING</span>
+    <span class="strip-item">SECTOR ANALYSIS</span>
+    <span class="strip-item">PROFITS FIRST</span>
+    <span class="strip-item">BY HARSH</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-tag">The Force Behind TOLAREX · Harsh</div>
+      <h2>BUILT ON<br>DISCIPLINE.</h2>
+      <p>Every rupee Harsh manages is treated with the seriousness it deserves. No guesswork, no hype — only research-backed decisions and iron-clad risk management.</p>
+      <div class="founder-card">
+        <div class="founder-avatar">HT</div>
+        <div>
+          <div class="founder-name">HARSH</div>
+          <div class="founder-role">Founder & Chief Advisor · TOLAREX Capital</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="metric">
+        <span class="metric-label">Avg. Annual Return</span>
+        <span class="metric-val green">+18.4%</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Assets Under Advisory</span>
+        <span class="metric-val">₹5.2 Cr</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Active Clients</span>
+        <span class="metric-val">120+</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Advisory Since</span>
+        <span class="metric-val">2021</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Commission Model</span>
+        <span class="metric-val" style="font-size:1.1rem;letter-spacing:1px;">Profits Only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2>SERVICES</h2>
+  <div class="services-grid">
+    <div class="service-card king">
+      <div class="svc-num">01</div>
+      <div class="svc-badge">Most Popular</div>
+      <h3>EQUITY PORTFOLIO MANAGEMENT</h3>
+      <p>A curated portfolio of fundamentally strong stocks, actively managed for long-term capital appreciation.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">02</div>
+      <div class="svc-badge">Active</div>
+      <h3>SHORT-TERM TRADING</h3>
+      <p>Tactical positions in momentum stocks to capture short-term market opportunities with managed downside.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">03</div>
+      <div class="svc-badge">Strategic</div>
+      <h3>SECTOR-FOCUSED INVESTING</h3>
+      <p>High-conviction bets on growth sectors — pharma, IT, infra — based on deep macro trend analysis.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">04</div>
+      <div class="svc-badge">Insights</div>
+      <h3>RESEARCH REPORTS</h3>
+      <p>Detailed stock and sector reports with buy/hold/sell calls — available in free and premium tiers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research reveal" id="research">
+  <div class="research-head">
+    <div>
+      <div class="section-tag">Research & Insights</div>
+      <h2>REPORTS THAT<br>MOVE MONEY.</h2>
+      <p>Every report authored personally by <strong>Harsh</strong> — rooted in data, sector intelligence, and first-principles thinking.</p>
+    </div>
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Premium Access</button>
+  </div>
+  <div class="reports-grid">
+    <div class="report-card">
+      <div class="report-type">Sector Report</div>
+      <h3>Indian Pharma: Hidden Gems in Specialty APIs</h3>
+      <p>Mid-cap pharma companies with strong export pipelines and undervalued balance sheets.</p>
+      <div class="report-meta"><span class="report-date">March 2025</span><span class="badge-free">Free</span></div>
+    </div>
+    <div class="report-card">
+      <div class="report-type">Stock Idea</div>
+      <h3>PSU Banks Revisited: Why the Discount May Be Closing</h3>
+      <p>Select public sector banks showing improving asset quality and rising ROE potential.</p>
+      <div class="report-meta"><span class="report-date">February 2025</span><span class="badge-free">Free</span></div>
+    </div>
+    <div class="report-card">
+      <div class="report-type">Premium Report</div>
+      <h3>Top 5 Mid-Cap Picks for FY26 — Full Valuation Analysis</h3>
+      <p>Target prices, risk factors, and entry/exit strategy for serious long-term investors.</p>
+      <div class="report-meta"><span class="report-date">April 2025</span><span class="badge-premium">Premium</span></div>
+    </div>
+    <div class="report-card">
+      <div class="report-type">Macro Note</div>
+      <h3>RBI Rate Cycle & Its Impact on Rate-Sensitive Sectors</h3>
+      <p>Opportunities in NBFCs, housing finance, and auto as the rate environment evolves.</p>
+      <div class="report-meta"><span class="report-date">January 2025</span><span class="badge-free">Free</span></div>
+    </div>
+    <div class="report-card">
+      <div class="report-type">Stock Idea</div>
+      <h3>Capital Goods Supercycle: 3 Stocks to Watch</h3>
+      <p>India's infrastructure boom creating multi-year tailwinds for capital goods manufacturers.</p>
+      <div class="report-meta"><span class="report-date">March 2025</span><span class="badge-free">Free</span></div>
+    </div>
+    <div class="report-card">
+      <div class="report-type">Premium Report</div>
+      <h3>Small-Cap Blueprint — 10 Stocks, 3-Year Horizon</h3>
+      <p>Curated small-cap portfolio with detailed thesis, allocation strategy, and review framework.</p>
+      <div class="report-meta"><span class="report-date">April 2025</span><span class="badge-premium">Premium</span></div>
+    </div>
+  </div>
+  <div class="report-cta">
+    <p class="report-note">Free reports are open to all. <strong>Premium reports</strong> available to registered clients & subscribers.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how reveal" id="how">
+  <div class="section-tag">The Process</div>
+  <h2>HOW IT WORKS.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Free Consultation</h3>
+      <p>We discuss your goals, risk appetite, and investment horizon in a no-obligation 30-min call.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Fund Setup</h3>
+      <p>Transfer funds to your own brokerage account. You retain full ownership and control at all times.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Active Management</h3>
+      <p>Harsh executes trades, monitors markets daily, and rebalances your portfolio on research signals.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Monthly Reports</h3>
+      <p>Detailed performance statements every month. Full visibility, zero surprises, open Q&A.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal">
+  <div class="section-tag">Client Stories</div>
+  <h2>THEY GREW.<br>YOU WILL TOO.</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="t-quote">"</div>
+      <p>I invested ₹5 lakhs and within a year it grew to ₹6.4 lakhs. Harsh's monthly reports gave me full confidence throughout the journey.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">RK</div>
+        <div>
+          <div class="author-name">Rajan K.</div>
+          <div class="author-role">Business Owner, Mangaluru</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="t-quote">"</div>
+      <p>Unlike other advisors who gave vague tips, Harsh showed exactly what stocks he bought and why. The research reports are genuinely insightful.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PS</div>
+        <div>
+          <div class="author-name">Priya S.</div>
+          <div class="author-role">Software Engineer, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="t-quote">"</div>
+      <p>My retirement corpus is in safe hands. Conservative when needed, aggressive when the moment is right. Very mature and calm approach.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MN</div>
+        <div>
+          <div class="author-name">Mohan N.</div>
+          <div class="author-role">Retired Professional, Udupi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="section-tag">Ready to Dominate?</div>
+  <h2>START YOUR REIGN WITH TOLAREX.</h2>
+  <p>Minimum investment ₹1 lakh. Commission only on profits. Your capital stays in your account.</p>
+  <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Free Call →</button>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2>LET'S BUILD<br>YOUR WEALTH.</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>BOOK A FREE CALL</h3>
+      <p>Fill in the form and <strong>Harsh</strong> will personally reach out within 24 hours to understand your investment goals and chart a plan.</p>
+      <div class="contact-detail">
+        <div class="detail-item"><span class="detail-icon">📍</span><span class="detail-text">Mangaluru, Karnataka, India</span></div>
+        <div class="detail-item"><span class="detail-icon">📞</span><span class="detail-text">+91 98XXX XXXXX</span></div>
+        <div class="detail-item"><span class="detail-icon">✉️</span><span class="detail-text">harsh@tolarex.in</span></div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>I'm Interested In</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Equity Portfolio Management</option>
+          <option>Short-Term Trading</option>
+          <option>Sector-Focused Investing</option>
+          <option>Research Reports (Premium)</option>
+          <option>All of the above</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Investment Amount</label>
+        <select>
+          <option value="">Select range</option>
+          <option>₹1L – ₹5L</option>
+          <option>₹5L – ₹25L</option>
+          <option>₹25L – ₹1Cr</option>
+          <option>Above ₹1Cr</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Tell me about your investment goals..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TOLA<span>REX</span> CAPITAL</div>
+  <div class="footer-copy">© 2025 TOLAREX Capital by Harsh. All rights reserved.</div>
+  <div class="footer-disclaimer">Investments in securities are subject to market risks. Past performance does not guarantee future results. Please consult a SEBI-registered advisor before investing.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#2E7D56';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
